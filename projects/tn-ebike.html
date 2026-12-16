@@ -7,7 +7,7 @@
   <meta name="description" content="How I built TN Ebike's brand, content and online store from zero, and grew its Instagram to 11K+ followers in one year.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;800;900&display=swap" rel="stylesheet">
   <style>
     :root{
       --ink:#0f172a; --body:#475569; --muted:#94a3b8; --line:#e2e8f0;
@@ -94,8 +94,6 @@
     .reel figcaption{margin-top:14px}
     .reel figcaption b{display:block;font-size:15px;color:var(--ink);font-weight:600}
     .reel figcaption span{font-size:14px;color:var(--body)}
-    .feedfig{max-width:420px}
-    .feedfig video{width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
     .embed{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#111;margin-top:32px}
     .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     .more{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -248,11 +246,91 @@
 
   <!-- 03 SOCIAL -->
   <section>
+    <style>
+      .info{background:#f4f4f4;border-radius:24px;padding:56px clamp(20px,4vw,56px);margin-top:36px;font-family:Poppins,Inter,sans-serif}
+      .info-title{font-family:Poppins,Inter,sans-serif;font-weight:900;font-size:clamp(34px,5.4vw,64px);line-height:1;letter-spacing:-.01em;text-align:center;margin-bottom:48px;color:#000}
+      .info-row > *{min-width:0}
+      .info-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
+      .info p.copy{font-family:Poppins,Inter,sans-serif;font-size:15px;line-height:1.5;color:#111;margin-top:28px}
+      .spec{position:relative;width:min(100%,190px);aspect-ratio:4/5;border:2px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:12px 0 0 14px}
+      .spec b{font-size:clamp(17px,1.8vw,21px);font-weight:800;color:#000;line-height:1.2}
+      .spec small{font-size:11px;color:#333}
+      .spec-w,.spec-h{position:absolute;font-size:10px;background:#f4f4f4;padding:0 6px;color:#333}
+      .spec-w{top:-8px;left:50%;transform:translateX(-50%)}
+      .spec-h{left:-8px;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}
+      .ig{background:#fff;font-family:Inter,sans-serif;box-shadow:0 20px 45px -25px rgba(0,0,0,.35)}
+      .ig-top{display:flex;align-items:center;gap:10px;padding:10px 12px}
+      .ig-av{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#000;color:#fff;font:800 11px Poppins,sans-serif;letter-spacing:-.04em}
+      .ig-name{font-size:13px;font-weight:700;line-height:1.2;color:#000;display:flex;align-items:center;gap:4px}
+      .ig-name small{display:block;font-weight:500;font-size:11px;color:#333}
+      .ig-check{width:13px;height:13px}
+      .ig-dots{margin-left:auto;font-weight:700;letter-spacing:1px;color:#000}
+      .ig img{width:100%;aspect-ratio:4/5;object-fit:cover}
+      .ig-bar{display:flex;align-items:center;gap:16px;padding:10px 12px;font-size:13px;font-weight:600;color:#000}
+      .ig-bar span{display:flex;align-items:center;gap:5px}
+      .ig-bar svg{width:20px;height:20px}
+      .ig-bar .sv{margin-left:auto}
+      .struct h4{font-family:Poppins,Inter,sans-serif;font-size:15px;font-weight:700;color:#000;text-align:center;margin-bottom:12px}
+      .board{display:grid;grid-template-columns:repeat(3,1fr);width:72%;margin:0 auto;border:1px solid #000}
+      .board i{aspect-ratio:1;background:#fff} .board i.b{background:#000}
+      .phone{position:relative;width:min(100%,210px);margin:-38% auto 0;border:7px solid #111;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 25px 50px -20px rgba(0,0,0,.5)}
+      .phone::before{content:"";display:block;width:38%;height:14px;background:#111;border-radius:0 0 10px 10px;margin:0 auto}
+      .p-head{display:flex;align-items:center;gap:6px;padding:8px 8px 4px}
+      .p-head .ig-av{width:24px;height:24px;font-size:8px}
+      .p-head b{font:700 9px Inter,sans-serif;color:#000}
+      .p-hl{display:flex;gap:5px;padding:4px 8px 8px}
+      .p-hl i{width:16px;height:16px;border-radius:50%;border:1.5px solid #000;background:#ddd}
+      .p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#fff}
+      .p-grid img{width:100%;aspect-ratio:4/5;object-fit:cover}
+      .phone::after{content:"";display:block;height:22px}
+      /* carousel */
+      .info-row.car{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
+      .carmock{--s:clamp(110px,10.5vw,150px);display:flex;align-items:center;overflow-x:auto;padding:10px 0 18px}
+      .cphone{flex:none;position:relative;z-index:2;width:calc(var(--s) + 16px);border:7px solid #111;border-radius:26px;background:#fff;padding:0;box-shadow:0 25px 50px -20px rgba(0,0,0,.5)}
+      .cphone .bar{height:44px;display:flex;align-items:center;gap:6px;padding:0 6px}
+      .cphone .bar i{display:block;height:5px;border-radius:3px;background:#ccc}
+      .cphone .slide{display:block;width:var(--s);aspect-ratio:4/5;object-fit:cover;object-position:0 0;margin:0 auto}
+      .crest{flex:none;width:calc(var(--s) * 3);aspect-ratio:12/5;object-fit:cover;object-position:100% 0;margin-left:-8px}
+      @media (max-width:900px){
+        .info-row,.info-row.car{grid-template-columns:1fr}
+        .info-row > *{max-width:420px;margin-inline:auto;width:100%}
+        .info-row.car > .carwrap{max-width:none}
+        .phone{margin-top:-30%}
+        .struct{max-width:300px!important}
+        .spec{width:150px}
+        .carmock{--s:130px}
+      }
+    </style>
     <div class="wrap">
       <div class="narrow">
         <div class="num">03 · SOCIAL MEDIA</div>
         <h2>A content system for two product lines</h2>
-        <p>To post every day without the feed turning messy, I built a simple system. Each edition got its own visual cue and a regular rhythm of <strong>three posts per week</strong>, all in Instagram's 4:5 format. The Vintage Edition uses the brown leather seat and clean black-and-white layouts; the Sport Edition adds a hit of red.</p>
+        <p>To post every day without the feed turning messy, I built a simple system. The Vintage Edition uses the brown leather seat and clean black-and-white layouts; the Sport Edition adds a hit of red.</p>
+      </div>
+
+      <!-- Infographic 1: Instagram post -->
+      <div class="info" role="group" aria-label="Instagram post format and posting structure">
+        <div class="info-title">INSTAGRAM POST</div>
+        <div class="info-row">
+          <div>
+            <div class="spec"><span class="spec-w">1080 px</span><span class="spec-h">1350 px</span><small>Vertical</small><b>1080 x 1350</b><small>4:5 Aspect Ratio</small></div>
+            <p class="copy">There are two types of e-bikes that TN provides: the Sport Edition and the Vintage Edition. I dedicated the page to these two categories and established a posting structure of three posts per week for each category.</p>
+          </div>
+          <div class="ig">
+            <div class="ig-top"><span class="ig-av">TN</span><div class="ig-name"><span>tnebike<small>Toronto, Ontario</small></span><svg class="ig-check" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3897f0" d="M12 1.5l2.6 1.9 3.2-.2 1 3 2.7 1.8-.6 3.2 1.3 2.9-2.4 2.2-.4 3.2-3.2.6-2.1 2.4-2.9-1.3-3 1-1.5-2.9-3.1-1 .3-3.2-1.8-2.7 1.8-2.6-.3-3.2 3.1-1L9.4 3.4z"/><path fill="#fff" d="M10.6 15.7l-3.2-3.2 1.4-1.4 1.8 1.8 4.6-4.6 1.4 1.4z"/></svg></div><span class="ig-dots">···</span></div>
+            <img src="../assets/tn-ebike/social/tnebike-post-vintage-06.webp" alt="Example Instagram post: Dalat V1 Vintage Edition Electric Bikes 2025" loading="lazy">
+            <div class="ig-bar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ed1c24" d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.2 4.5 6 4.1c2.2-.2 3.7 1 4.6 2.3h2.8c.9-1.3 2.4-2.5 4.6-2.3 3.8.4 5.6 4.3 4 7.6C19.5 16.4 12 21 12 21z"/></svg>6,893</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#0f172a" stroke-width="2" d="M20.7 16.5A9 9 0 1 0 17 20.3L21.5 21.5z"/></svg>53</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" d="M22 3L9.2 10.1M22 3l-7.6 18-5.2-10.9L2 6.7z"/></svg>245</span><span class="sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" d="M19 21l-7-5-7 5V3h14z"/></svg></span></div>
+          </div>
+          <div class="struct">
+            <h4>Post Structure</h4>
+            <div class="board" aria-hidden="true"><i class="w"></i><i class="b"></i><i class="w"></i><i class="b"></i><i class="w"></i><i class="b"></i><i class="w"></i><i class="b"></i><i class="w"></i><i class="b"></i><i class="w"></i><i class="b"></i></div>
+            <div class="phone" aria-label="The TN Ebike Instagram grid in a checkerboard of black and white posts">
+              <div class="p-head"><span class="ig-av">TN</span><b>tnebike</b></div>
+              <div class="p-hl"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="p-grid"><img src="../assets/tn-ebike/social/tnebike-post-vintage-01.webp" alt="" loading="lazy"><img src="../assets/tn-ebike/social/tnebike-post-sport-02.webp" alt="" loading="lazy"><img src="../assets/tn-ebike/social/tnebike-post-vintage-03.webp" alt="" loading="lazy"><img src="../assets/tn-ebike/social/tnebike-post-vintage-02.webp" alt="" loading="lazy"><img src="../assets/tn-ebike/social/tnebike-post-vintage-05.webp" alt="" loading="lazy"><img src="../assets/tn-ebike/social/tnebike-post-vintage-04.webp" alt="" loading="lazy"><img src="../assets/tn-ebike/social/tnebike-post-sport-01.webp" alt="" loading="lazy"><img src="../assets/tn-ebike/social/tnebike-post-vintage-06.webp" alt="" loading="lazy"><img src="../assets/tn-ebike/social/tnebike-post-sport-03.webp" alt="" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <span class="tag">Vintage Edition</span>
@@ -272,18 +350,30 @@
         <img class="zoom" src="../assets/tn-ebike/social/tnebike-post-sport-03.webp" alt="Dalat V1 Sport Edition with large headline" loading="lazy">
       </div>
 
-      <h3 class="narrow">How it looks on the feed</h3>
-      <p class="narrow">Alternating black and white posts give the profile a checkerboard rhythm, so the grid reads as one brand at a glance.</p>
-      <figure class="feedfig">
-        <video src="../assets/tn-ebike/video/tnebike-feed-preview.mp4" poster="../assets/tn-ebike/video/tnebike-feed-preview-poster.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Animated preview of the TN Ebike Instagram grid"></video>
-      </figure>
+      <!-- Infographic 2: Carousel posts -->
+      <div class="info" role="group" aria-label="Instagram carousel format">
+        <div class="info-title">CAROUSEL POSTS</div>
+        <div class="info-row car">
+          <div>
+            <div class="spec"><span class="spec-w">1080 px</span><span class="spec-h">1350 px</span><small>Vertical</small><b>1080 x 1350</b><small>4:5 Aspect Ratio</small></div>
+            <p class="copy">Using Instagram carousels allowed me to share multiple photos or videos in a single, swipeable post. I designed each one as a single long image split into four slides, so the layout carries across as people swipe to the end.</p>
+          </div>
+          <div class="carwrap">
+            <div class="carmock" aria-label="A carousel post on a phone, with the next three slides continuing to the right">
+              <div class="cphone">
+                <div class="bar"><i style="width:18px;height:18px;border-radius:50%"></i><i style="width:46%"></i></div>
+                <img class="slide" src="../assets/tn-ebike/carousel/tnebike-carousel-01.webp" alt="" loading="lazy">
+                <div class="bar"><i style="width:14px"></i><i style="width:14px"></i><i style="width:14px"></i><i style="width:34%;margin-left:auto"></i></div>
+              </div>
+              <img class="crest" src="../assets/tn-ebike/carousel/tnebike-carousel-01.webp" alt="Slides two to four of a seamless Dalat V1 carousel" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
 
-      <h3 class="narrow">Carousels that connect</h3>
-      <p class="narrow">I designed each carousel as one long image split into four slides, so the layout carries across as people swipe. This encourages people to swipe to the end, and a full swipe-through tells Instagram the post is worth showing to more people.</p>
       <div class="carousel">
-        <figure><img class="zoom" src="../assets/tn-ebike/carousel/tnebike-carousel-01.webp" alt="Four-slide seamless Instagram carousel featuring Sport and Vintage editions" loading="lazy"></figure>
         <figure><img class="zoom" src="../assets/tn-ebike/carousel/tnebike-carousel-02.webp" alt="Four-slide seamless carousel with large Dalat V1 typography" loading="lazy"></figure>
-        <figure><img class="zoom" src="../assets/tn-ebike/carousel/tnebike-carousel-03.webp" alt="Four-slide seamless carousel ending with TN Ebike logo and detail shots" loading="lazy"><figcaption>Each strip is one carousel: four 1080 × 1350 slides designed as a single piece.</figcaption></figure>
+        <figure><img class="zoom" src="../assets/tn-ebike/carousel/tnebike-carousel-03.webp" alt="Four-slide seamless carousel ending with TN Ebike logo and detail shots" loading="lazy"><figcaption>More carousels: each strip is four 1080 × 1350 slides designed as one piece.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -297,23 +387,25 @@
       .stories-band h2{color:#fff}
       .stories-band p{color:#a3a3a3;max-width:640px}
       .stories-head{max-width:var(--max);margin:0 auto;padding:0 24px}
-      .stories{max-width:1360px;margin:44px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-      .stories img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:1px solid #262626;box-shadow:0 30px 60px -25px rgba(0,0,0,.9)}
+      .stories{max-width:1240px;margin:48px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+      .stories video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;border:1px solid #262626;background:#111;box-shadow:0 30px 60px -25px rgba(0,0,0,.9)}
       @media (max-width:860px){
         .stories{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}
-        .stories img{flex:0 0 68vw;max-width:300px;scroll-snap-align:center}
+        .stories video{flex:0 0 72vw;max-width:320px;scroll-snap-align:center}
       }
     </style>
     <div class="stories-head">
       <div class="num">INSTAGRAM STORIES</div>
-      <h2 id="stories-title">Full-screen Stories for both editions</h2>
-      <p>Short Story frames of up to 15 seconds, using simple motion, effects and music. Each one follows the same rules as the feed (bold Dalat V1 type, black and white, red for Sport) so a viewer recognises TN Ebike in under a second.</p>
+      <h2 id="stories-title">Motion Stories for both editions</h2>
+      <p>Five-second animated Stories built with simple motion, effects and music. Each one follows the same rules as the feed (bold Dalat V1 type, black and white, red for Sport) so a viewer recognises TN Ebike in under a second.</p>
     </div>
     <div class="stories">
-      <img class="zoom" src="../assets/tn-ebike/stories/tnebike-story-01.webp" alt="Instagram Story: Dalat V1 Sport Edition with red Sport label" loading="lazy">
-      <img class="zoom" src="../assets/tn-ebike/stories/tnebike-story-02.webp" alt="Instagram Story: Dalat V1 Vintage Edition with the bike inside large TN letters" loading="lazy">
-      <img class="zoom" src="../assets/tn-ebike/stories/tnebike-story-03.webp" alt="Instagram Story: Dalat V1 Vintage Edition with price $1,799.99 CAD" loading="lazy">
-      <img class="zoom" src="../assets/tn-ebike/stories/tnebike-story-04.webp" alt="Instagram Story: collage of Dalat V1 detail shots" loading="lazy">
+      <video src="../assets/tn-ebike/stories/tnebike-story-01.mp4" poster="../assets/tn-ebike/stories/tnebike-story-01-poster.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Sport Edition Story with the bike sliding in beside the Dalat V1 title"></video>
+      <video src="../assets/tn-ebike/stories/tnebike-story-02.mp4" poster="../assets/tn-ebike/stories/tnebike-story-02-poster.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Vintage Edition Story with the bike revealed inside large TN letters"></video>
+      <video src="../assets/tn-ebike/stories/tnebike-story-03.mp4" poster="../assets/tn-ebike/stories/tnebike-story-03-poster.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Dalat V1 Story with the title animating in over the bike"></video>
+      <video src="../assets/tn-ebike/stories/tnebike-story-04.mp4" poster="../assets/tn-ebike/stories/tnebike-story-04-poster.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Vintage Edition Story with price $1,799.99 CAD"></video>
+      <video src="../assets/tn-ebike/stories/tnebike-story-05.mp4" poster="../assets/tn-ebike/stories/tnebike-story-05-poster.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Vintage Edition Story built from a collage of detail shots"></video>
+      <video src="../assets/tn-ebike/stories/tnebike-story-06.mp4" poster="../assets/tn-ebike/stories/tnebike-story-06-poster.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Vintage Edition Story with the full bike and price"></video>
     </div>
   </section>
 
