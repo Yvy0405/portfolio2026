@@ -189,47 +189,110 @@
         <p>I started by defining who TN Ebike was for and how it should feel. The bikes are bold, black and built for the city, so the brand needed to match: modern, energetic and easy to trust.</p>
       </div>
 
-      <div class="pillars">
-        <div class="pillar">
-          <h4>Concept</h4>
-          <p class="quote">"Power Your Ride. Own the City."</p>
-          <p>Stylish, high-performance e-bikes for urban riders who want freedom and fun. More than transport, it's a lifestyle.</p>
+      <style>
+        .bg{margin-top:36px;border:1px solid var(--line);border-radius:18px;overflow:hidden;font-family:Poppins,Inter,sans-serif;background:#fff}
+        .bg-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:#000;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em}
+        .bg-top img{height:26px;width:auto}
+        .bg-row{display:grid;grid-template-columns:180px minmax(0,1fr);border-top:1px solid var(--line)}
+        .bg-row:first-of-type{border-top:0}
+        .bg-lab{padding:28px 24px;font-size:12px;font-weight:600;letter-spacing:.08em;color:#000;border-right:1px solid var(--line)}
+        .bg-lab span{display:block;font-size:28px;font-weight:800;letter-spacing:0;line-height:1;margin-bottom:8px}
+        .bg-body{padding:28px 28px 32px}
+        .bg-body p{font-family:Inter,sans-serif;font-size:15px}
+        .bg-note{font-family:Inter,sans-serif;font-size:13px;color:var(--muted);margin-top:14px}
+        .found{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+        .found h5{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+        .found .q{font-size:clamp(22px,2.4vw,30px);font-weight:800;line-height:1.1;color:#000;margin-bottom:10px}
+        .found ul{list-style:none;font-family:Inter,sans-serif;font-size:14px;color:var(--body)}
+        .found li+li{margin-top:4px}
+        .chips{display:flex;flex-wrap:wrap;gap:8px}
+        .chips b{font-size:13px;font-weight:600;border:1.5px solid #000;border-radius:999px;padding:5px 12px}
+        .logos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .lg{aspect-ratio:16/10;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line)}
+        .lg img{width:42%;height:auto}
+        .lg.k{background:#000;border-color:#000}
+        .lgcap{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-top:8px}
+        .lgcap em{font-style:normal;color:var(--muted);font-weight:500}
+        .sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+        .chip-c{aspect-ratio:4/3;border-radius:12px;border:1px solid var(--line);display:flex;align-items:flex-end;padding:14px;font-size:13px;font-weight:700}
+        .sw dl{margin-top:10px;font-family:Inter,sans-serif;font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+        .sw dt{color:var(--muted)} .sw dd{color:#000;font-weight:500}
+        .type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+        .tspec .aa{font-size:84px;line-height:1;color:#000}
+        .tspec .nm{font-size:18px;color:#000;margin:10px 0 4px}
+        .tspec .role{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+        .tspec .glyph{font-size:14px;line-height:1.6;color:#000;margin-top:12px;word-break:break-all}
+        .tsample{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px}
+        .tsample .h{font-size:clamp(28px,3.6vw,44px);font-weight:700;line-height:1.05;color:#000}
+        .tsample .b{font-size:15px;font-weight:500;color:#333;margin-top:8px;max-width:520px;line-height:1.55}
+        @media (max-width:760px){
+          .bg-row{grid-template-columns:1fr}
+          .bg-lab{border-right:0;border-bottom:1px solid var(--line);padding:18px 20px;display:flex;align-items:baseline;gap:10px}
+          .bg-lab span{font-size:20px;margin:0}
+          .bg-body{padding:22px 20px}
+          .found,.type{grid-template-columns:1fr}
+          .sw{grid-template-columns:1fr 1fr}
+          .logos{grid-template-columns:1fr}
+        }
+      </style>
+
+      <div class="bg" role="group" aria-label="TN Ebike brand guidelines">
+        <div class="bg-top"><img src="../assets/tn-ebike/brand/tnebike-logo-white.png" alt="TN Ebike logo"><span>BRAND GUIDELINES</span></div>
+
+        <div class="bg-row">
+          <div class="bg-lab"><span>01</span>FOUNDATION</div>
+          <div class="bg-body found">
+            <div><h5>CONCEPT</h5><div class="q">Power Your Ride.<br>Own the City.</div><p>Stylish, high-performance e-bikes for urban riders who want freedom and fun. More than transport, it's a lifestyle.</p></div>
+            <div><h5>AUDIENCE</h5><ul><li>Urban commuters, 18–45</li><li>Students &amp; young professionals</li><li>Eco-conscious riders</li><li>People looking for a stylish alternative to transit or a car</li></ul></div>
+            <div><h5>PERSONALITY</h5><div class="chips"><b>Modern</b><b>Energetic</b><b>Youthful</b><b>Approachable</b></div></div>
+          </div>
         </div>
-        <div class="pillar">
-          <h4>Audience</h4>
-          <ul>
-            <li>Urban commuters, 18–45</li>
-            <li>Students and young professionals</li>
-            <li>Eco-conscious riders</li>
-            <li>People looking for a stylish alternative to transit or a car</li>
-          </ul>
+
+        <div class="bg-row">
+          <div class="bg-lab"><span>02</span>LOGO</div>
+          <div class="bg-body">
+            <div class="logos">
+              <div><div class="lg k"><img src="../assets/tn-ebike/brand/tnebike-logo-white.png" alt="TN Ebike logo in white on black"></div><div class="lgcap">Primary<em>White on black</em></div></div>
+              <div><div class="lg"><img src="../assets/tn-ebike/brand/tnebike-logo-black.png" alt="TN Ebike logo in black on white"></div><div class="lgcap">Secondary<em>Black on white</em></div></div>
+            </div>
+            <p class="bg-note">A wordmark of bold "TN" letters split by an "EBIKE" band, used in two versions: white on black and black on white.</p>
+          </div>
         </div>
-        <div class="pillar">
-          <h4>Mood &amp; Tone</h4>
-          <ul>
-            <li>Modern &amp; energetic</li>
-            <li>Youthful</li>
-            <li>Approachable</li>
-          </ul>
+
+        <div class="bg-row">
+          <div class="bg-lab"><span>03</span>COLOUR</div>
+          <div class="bg-body">
+            <div class="sw">
+              <div><div class="chip-c" style="background:#000;color:#fff;border-color:#000">Black</div><dl><dt>HEX</dt><dd>#000000</dd><dt>RGB</dt><dd>0 0 0</dd><dt>Use</dt><dd>Primary</dd></dl></div>
+              <div><div class="chip-c" style="background:#fff;color:#000">White</div><dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>RGB</dt><dd>255 255 255</dd><dt>Use</dt><dd>Primary</dd></dl></div>
+              <div><div class="chip-c" style="background:#ff0000;color:#fff;border-color:#ff0000">Sport Red</div><dl><dt>HEX</dt><dd>#FF0000</dd><dt>RGB</dt><dd>255 0 0</dd><dt>Use</dt><dd>Sport Edition only</dd></dl></div>
+            </div>
+            <p class="bg-note">Black and white carry the brand. Red is an accent reserved for the Sport Edition, so customers can tell the two bikes apart at a glance.</p>
+          </div>
+        </div>
+
+        <div class="bg-row">
+          <div class="bg-lab"><span>04</span>TYPOGRAPHY</div>
+          <div class="bg-body type">
+            <div class="tspec"><div class="aa" style="font-weight:700">Aa</div><div class="nm" style="font-weight:700">Poppins Bold</div><div class="role">HEADLINES</div><div class="glyph" style="font-weight:700">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !@#$%&amp;</div></div>
+            <div class="tspec"><div class="aa" style="font-weight:500">Aa</div><div class="nm" style="font-weight:500">Poppins Medium</div><div class="role">BODY TEXT</div><div class="glyph" style="font-weight:500">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !@#$%&amp;</div></div>
+            <div class="tsample"><div class="h">Power Your Ride. Own the City.</div><div class="b">TN Ebike brings stylish, high-performance e-bikes to urban riders who want freedom, fun and eco-friendly travel.</div></div>
+          </div>
+        </div>
+
+        <div class="bg-row">
+          <div class="bg-lab"><span>05</span>APPLICATIONS</div>
+          <div class="bg-body">
+            <div class="grid2" style="margin-top:0">
+              <figure><div class="frame"><img class="zoom" src="../assets/tn-ebike/brand/tnebike-business-card.webp" alt="TN Ebike black and white business cards" loading="lazy"></div><figcaption>Business cards</figcaption></figure>
+              <figure><div class="frame"><img class="zoom" src="../assets/tn-ebike/brand/tnebike-stationery.webp" alt="TN Ebike stationery and packaging set including letterhead, envelopes, staff pass, shopping bag and box" loading="lazy"></div><figcaption>Stationery &amp; packaging</figcaption></figure>
+            </div>
+            <figure style="max-width:620px"><div class="frame"><img class="zoom" src="../assets/tn-ebike/brand/tnebike-staff-polo.webp" alt="Black TN Ebike staff polo shirt, front and back, with photos of the team wearing it" loading="lazy"></div><figcaption>Staff polo, worn by the team in store and at events</figcaption></figure>
+          </div>
         </div>
       </div>
 
-      <figure>
-        <div class="frame"><img class="zoom" src="../assets/tn-ebike/brand/tnebike-brand-system.webp" alt="TN Ebike brand system: black and white logo versions, Poppins Bold and Medium typography, and a black and white colour palette" loading="lazy"></div>
-        <figcaption>A strict black-and-white palette and Poppins typography. Red appears only to mark the Sport Edition.</figcaption>
-      </figure>
-
-      <h3 class="narrow">Bringing the brand into the real world</h3>
-      <p class="narrow">A brand has to work beyond a screen, so I designed business cards, stationery, packaging and staff uniforms. That way, a customer gets the same experience whether they meet TN Ebike on Instagram, in the store or at a pop-up event.</p>
-
-      <div class="grid2">
-        <figure><div class="frame"><img class="zoom" src="../assets/tn-ebike/brand/tnebike-business-card.webp" alt="TN Ebike black and white business cards" loading="lazy"></div><figcaption>Business cards</figcaption></figure>
-        <figure><div class="frame"><img class="zoom" src="../assets/tn-ebike/brand/tnebike-stationery.webp" alt="TN Ebike stationery and packaging set including letterhead, envelopes, staff pass, shopping bag and box" loading="lazy"></div><figcaption>Stationery &amp; packaging</figcaption></figure>
-      </div>
-      <figure>
-        <div class="frame"><img class="zoom" src="../assets/tn-ebike/brand/tnebike-staff-polo.webp" alt="Black TN Ebike staff polo shirt, front and back, with photos of the team wearing it" loading="lazy"></div>
-        <figcaption>Staff polo, worn by the team in store and at events</figcaption>
-      </figure>
+      <p class="narrow" style="margin-top:28px">A brand has to work beyond a screen, so I carried it onto business cards, stationery, packaging and staff uniforms. A customer gets the same experience whether they meet TN Ebike on Instagram, in the store or at a pop-up event.</p>
     </div>
   </section>
 
@@ -247,57 +310,56 @@
   <!-- 03 SOCIAL -->
   <section>
     <style>
-      .info{background:#f4f4f4;border-radius:20px;padding:36px clamp(18px,3vw,40px);margin:36px auto 0;max-width:860px;font-family:Poppins,Inter,sans-serif}
-      .info-title{font-family:Poppins,Inter,sans-serif;font-weight:900;font-size:clamp(24px,3.2vw,36px);line-height:1;letter-spacing:-.01em;text-align:center;margin-bottom:28px;color:#000}
+      .info{background:#f4f4f4;border-radius:16px;padding:22px 26px 26px;margin:32px auto 0;max-width:900px;font-family:Poppins,Inter,sans-serif}
+      .info-title{font-family:Poppins,Inter,sans-serif;font-weight:900;font-size:22px;line-height:1;text-align:center;margin-bottom:18px;color:#000}
+      .info-row{display:grid;grid-template-columns:96px minmax(0,1fr) 180px 130px;gap:22px;align-items:center}
+      .info-row.car{grid-template-columns:96px minmax(0,1fr) auto}
       .info-row > *{min-width:0}
-      .info-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) minmax(0,.8fr);gap:clamp(18px,3vw,36px);align-items:center}
-      .info p.copy{font-family:Poppins,Inter,sans-serif;font-size:13px;line-height:1.5;color:#111;margin-top:18px}
-      .spec{position:relative;width:min(100%,130px);aspect-ratio:4/5;border:2px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:12px 0 0 14px}
-      .spec b{font-size:15px;font-weight:800;color:#000;line-height:1.2}
-      .spec small{font-size:10px;color:#333}
-      .spec-w,.spec-h{position:absolute;font-size:10px;background:#f4f4f4;padding:0 6px;color:#333}
-      .spec-w{top:-8px;left:50%;transform:translateX(-50%)}
-      .spec-h{left:-8px;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}
-      .ig{max-width:300px;margin:0 auto;width:100%;background:#fff;font-family:Inter,sans-serif;box-shadow:0 20px 45px -25px rgba(0,0,0,.35)}
-      .ig-top{display:flex;align-items:center;gap:10px;padding:10px 12px}
-      .ig-av{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#000;color:#fff;font:800 11px Poppins,sans-serif;letter-spacing:-.04em}
-      .ig-name{font-size:13px;font-weight:700;line-height:1.2;color:#000;display:flex;align-items:center;gap:4px}
-      .ig-name small{display:block;font-weight:500;font-size:11px;color:#333}
-      .ig-check{width:13px;height:13px}
-      .ig-dots{margin-left:auto;font-weight:700;letter-spacing:1px;color:#000}
+      .info-row > div:first-child{display:contents}
+      .info p.copy{font-family:Poppins,Inter,sans-serif;font-size:12px;line-height:1.5;color:#111;margin:0}
+      .spec{position:relative;width:min(100%,88px);aspect-ratio:4/5;border:1.5px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:6px 0 0 10px}
+      .spec b{font-size:11px;font-weight:800;color:#000;line-height:1.2}
+      .spec small{font-size:7.5px;color:#333}
+      .spec-w,.spec-h{position:absolute;font-size:7.5px;background:#f4f4f4;padding:0 4px;color:#333;white-space:nowrap}
+      .spec-w{top:-6px;left:50%;transform:translateX(-50%)}
+      .spec-h{left:-6px;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}
+      .ig{width:100%;background:#fff;font-family:Inter,sans-serif;box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
+      .ig-top{display:flex;align-items:center;gap:6px;padding:6px 8px}
+      .ig-av{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#000;color:#fff;font:800 7px Poppins,sans-serif;letter-spacing:-.04em}
+      .ig-name{font-size:9px;font-weight:700;line-height:1.2;color:#000;display:flex;align-items:center;gap:3px}
+      .ig-name small{display:block;font-weight:500;font-size:7.5px;color:#333}
+      .ig-check{width:9px;height:9px}
+      .ig-dots{margin-left:auto;font-weight:700;font-size:10px;color:#000}
       .ig img{width:100%;aspect-ratio:4/5;object-fit:cover}
-      .ig-bar{display:flex;align-items:center;gap:16px;padding:10px 12px;font-size:13px;font-weight:600;color:#000}
-      .ig-bar span{display:flex;align-items:center;gap:5px}
-      .ig-bar svg{width:20px;height:20px}
+      .ig-bar{display:flex;align-items:center;gap:10px;padding:6px 8px;font-size:9px;font-weight:600;color:#000}
+      .ig-bar span{display:flex;align-items:center;gap:3px}
+      .ig-bar svg{width:13px;height:13px}
       .ig-bar .sv{margin-left:auto}
-      .struct h4{font-family:Poppins,Inter,sans-serif;font-size:13px;font-weight:700;color:#000;text-align:center;margin-bottom:12px}
-      .board{display:grid;grid-template-columns:repeat(3,1fr);width:min(72%,130px);margin:0 auto;border:1px solid #000}
+      .struct h4{font-family:Poppins,Inter,sans-serif;font-size:10px;font-weight:700;color:#000;text-align:center;margin-bottom:6px}
+      .board{display:grid;grid-template-columns:repeat(3,1fr);width:66%;margin:0 auto;border:1px solid #000}
       .board i{aspect-ratio:1;background:#fff} .board i.b{background:#000}
-      .phone{position:relative;width:min(100%,165px);margin:-38% auto 0;border:7px solid #111;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 25px 50px -20px rgba(0,0,0,.5)}
-      .phone::before{content:"";display:block;width:38%;height:14px;background:#111;border-radius:0 0 10px 10px;margin:0 auto}
-      .p-head{display:flex;align-items:center;gap:6px;padding:8px 8px 4px}
-      .p-head .ig-av{width:24px;height:24px;font-size:8px}
-      .p-head b{font:700 9px Inter,sans-serif;color:#000}
-      .p-hl{display:flex;gap:5px;padding:4px 8px 8px}
-      .p-hl i{width:16px;height:16px;border-radius:50%;border:1.5px solid #000;background:#ddd}
+      .phone{position:relative;width:100%;margin:-36% auto 0;border:4px solid #111;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 16px 30px -16px rgba(0,0,0,.5)}
+      .phone::before{content:"";display:block;width:38%;height:8px;background:#111;border-radius:0 0 6px 6px;margin:0 auto}
+      .p-head{display:flex;align-items:center;gap:4px;padding:5px 6px 3px}
+      .p-head .ig-av{width:14px;height:14px;font-size:5px}
+      .p-head b{font:700 6px Inter,sans-serif;color:#000}
+      .p-hl{display:flex;gap:3px;padding:2px 6px 5px}
+      .p-hl i{width:9px;height:9px;border-radius:50%;border:1px solid #000;background:#ddd}
       .p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#fff}
       .p-grid img{width:100%;aspect-ratio:4/5;object-fit:cover}
-      .phone::after{content:"";display:block;height:22px}
-      /* carousel */
-      .info-row.car{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}
-      .carmock{--s:clamp(90px,8.5vw,118px);display:flex;align-items:center;overflow-x:auto;padding:10px 0 18px}
-      .cphone{flex:none;position:relative;z-index:2;width:calc(var(--s) + 16px);border:7px solid #111;border-radius:26px;background:#fff;padding:0;box-shadow:0 25px 50px -20px rgba(0,0,0,.5)}
-      .cphone .bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 6px}
-      .cphone .bar i{display:block;height:5px;border-radius:3px;background:#ccc}
+      .phone::after{content:"";display:block;height:12px}
+      .carmock{--s:84px;display:flex;align-items:center;overflow-x:auto;padding:6px 0 10px}
+      .cphone{flex:none;position:relative;z-index:2;width:calc(var(--s) + 8px);border:4px solid #111;border-radius:16px;background:#fff;box-shadow:0 16px 30px -16px rgba(0,0,0,.5)}
+      .cphone .bar{height:22px;display:flex;align-items:center;gap:4px;padding:0 4px}
+      .cphone .bar i{display:block;height:3px;border-radius:2px;background:#ccc}
+      .cphone .bar i[style*="border-radius:50%"]{width:10px!important;height:10px!important}
       .cphone .slide{display:block;width:var(--s);aspect-ratio:4/5;object-fit:cover;object-position:0 0;margin:0 auto}
-      .crest{flex:none;width:calc(var(--s) * 3);aspect-ratio:12/5;object-fit:cover;object-position:100% 0;margin-left:-8px}
-      @media (max-width:900px){
-        .info-row,.info-row.car{grid-template-columns:1fr}
-        .info-row > *{max-width:420px;margin-inline:auto;width:100%}
-        .info-row.car > .carwrap{max-width:none}
-        .phone{margin-top:-30%}
-        .struct{max-width:260px!important}
-        .carmock{--s:110px}
+      .crest{flex:none;width:calc(var(--s) * 3);aspect-ratio:12/5;object-fit:cover;object-position:100% 0;margin-left:-6px}
+      @media (max-width:760px){
+        .info-row,.info-row.car{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+        .spec{justify-self:center}
+        .info-row.car > .carwrap{grid-column:1/-1;justify-self:center;max-width:100%}
+        .carmock{--s:76px}
       }
     </style>
     <div class="wrap">
