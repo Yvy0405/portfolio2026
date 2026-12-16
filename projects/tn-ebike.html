@@ -288,6 +288,35 @@
     </div>
   </section>
 
+  <!-- INSTAGRAM STORIES (full-bleed) -->
+  <section class="stories-band" aria-labelledby="stories-title">
+    <style>
+      .stories-band{background:#0a0a0a;color:#fff;padding:88px 0;border-top:0}
+      .stories-band + section{border-top:0}
+      .stories-band .num{color:#93c5fd}
+      .stories-band h2{color:#fff}
+      .stories-band p{color:#a3a3a3;max-width:640px}
+      .stories-head{max-width:var(--max);margin:0 auto;padding:0 24px}
+      .stories{max-width:1360px;margin:44px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+      .stories img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:1px solid #262626;box-shadow:0 30px 60px -25px rgba(0,0,0,.9)}
+      @media (max-width:860px){
+        .stories{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}
+        .stories img{flex:0 0 68vw;max-width:300px;scroll-snap-align:center}
+      }
+    </style>
+    <div class="stories-head">
+      <div class="num">INSTAGRAM STORIES</div>
+      <h2 id="stories-title">Full-screen Stories for both editions</h2>
+      <p>Short Story frames of up to 15 seconds, using simple motion, effects and music. Each one follows the same rules as the feed (bold Dalat V1 type, black and white, red for Sport) so a viewer recognises TN Ebike in under a second.</p>
+    </div>
+    <div class="stories">
+      <img class="zoom" src="../assets/tn-ebike/stories/tnebike-story-01.webp" alt="Instagram Story: Dalat V1 Sport Edition with red Sport label" loading="lazy">
+      <img class="zoom" src="../assets/tn-ebike/stories/tnebike-story-02.webp" alt="Instagram Story: Dalat V1 Vintage Edition with the bike inside large TN letters" loading="lazy">
+      <img class="zoom" src="../assets/tn-ebike/stories/tnebike-story-03.webp" alt="Instagram Story: Dalat V1 Vintage Edition with price $1,799.99 CAD" loading="lazy">
+      <img class="zoom" src="../assets/tn-ebike/stories/tnebike-story-04.webp" alt="Instagram Story: collage of Dalat V1 detail shots" loading="lazy">
+    </div>
+  </section>
+
   <!-- 04 PHOTO + VIDEO -->
   <section>
     <div class="wrap">
