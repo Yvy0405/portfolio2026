@@ -86,9 +86,16 @@
     .carousel figure{margin-top:20px}
     .photos{columns:3;column-gap:12px;margin-top:32px}
     .photos img{width:100%;border-radius:10px;margin-bottom:12px;break-inside:avoid}
-    .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
-    .reels video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#111}
-    .reels video.feed{object-fit:contain;background:#fff;border:1px solid var(--line)}
+    .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+    .reel{margin:0}
+    .reel video,.reel .vframe{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#111;box-shadow:0 18px 40px -18px rgba(15,23,42,.45)}
+    .reel .vframe{position:relative;overflow:hidden}
+    .reel .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .reel figcaption{margin-top:14px}
+    .reel figcaption b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+    .reel figcaption span{font-size:14px;color:var(--body)}
+    .feedfig{max-width:420px}
+    .feedfig video{width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
     .embed{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#111;margin-top:32px}
     .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     .more{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -120,12 +127,12 @@
       .meta .tools{grid-column:1/-1}
       .pillars{grid-template-columns:1fr}
       .photos{columns:2}
-      .reels{grid-template-columns:1fr 1fr}
+      .reels{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
     }
     @media (max-width:540px){
       .grid2{grid-template-columns:1fr}
       .posts{grid-template-columns:1fr 1fr}
-      .reels{grid-template-columns:1fr}
+      .reels{grid-template-columns:1fr;max-width:340px;margin-inline:auto}
       .hero{padding-top:48px}
       section{padding:56px 0}
       .cta{padding:40px 24px}
@@ -265,6 +272,12 @@
         <img class="zoom" src="../assets/tn-ebike/social/tnebike-post-sport-03.webp" alt="Dalat V1 Sport Edition with large headline" loading="lazy">
       </div>
 
+      <h3 class="narrow">How it looks on the feed</h3>
+      <p class="narrow">Alternating black and white posts give the profile a checkerboard rhythm, so the grid reads as one brand at a glance.</p>
+      <figure class="feedfig">
+        <video src="../assets/tn-ebike/video/tnebike-feed-preview.mp4" poster="../assets/tn-ebike/video/tnebike-feed-preview-poster.jpg" muted loop playsinline preload="metadata" data-auto aria-label="Animated preview of the TN Ebike Instagram grid"></video>
+      </figure>
+
       <h3 class="narrow">Carousels that connect</h3>
       <p class="narrow">I designed each carousel as one long image split into four slides, so the layout carries across as people swipe. This encourages people to swipe to the end, and a full swipe-through tells Instagram the post is worth showing to more people.</p>
       <div class="carousel">
@@ -284,6 +297,24 @@
         <p>Studio product shots explain the bike, but they don't sell the lifestyle. I planned, scripted, shot and edited all of TN Ebike's photo and video content myself, placing the bikes on real Toronto streets, staircases and bridges so riders could picture themselves on one.</p>
       </div>
 
+      <h3 class="narrow">Reels: planned, shot &amp; edited by me</h3>
+      <p class="narrow">Fast, music-led vertical edits built to stop the scroll in the first second. Tap any video for sound.</p>
+      <div class="reels">
+        <figure class="reel">
+          <video src="../assets/tn-ebike/video/tnebike-reel-cinematic.mp4" poster="../assets/tn-ebike/video/tnebike-reel-cinematic-poster.jpg" muted loop playsinline controls preload="metadata" data-auto aria-label="Cinematic Dalat V1 reel"></video>
+          <figcaption><b>Cinematic launch reel</b><span>Moody close-ups of the headlight, tail light and frame, ending on the Dalat V1 title card.</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <video src="../assets/tn-ebike/video/tnebike-reel-product.mp4" poster="../assets/tn-ebike/video/tnebike-reel-product-poster.jpg" muted loop playsinline controls preload="metadata" data-auto aria-label="Dalat V1 product reel"></video>
+          <figcaption><b>Vintage Edition product reel</b><span>A slow walk around the bike outdoors, showing off the leather seat and fat tires.</span></figcaption>
+        </figure>
+        <figure class="reel">
+          <div class="vframe"><iframe src="https://player.vimeo.com/video/1076514478?h=c8de97657f" title="TN Ebike Dalat V1 Vintage Edition" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <figcaption><b>Dalat V1 Vintage Edition</b><span>Lifestyle reel for the Vintage Edition launch.</span></figcaption>
+        </figure>
+      </div>
+
+      <h3 class="narrow">Photography</h3>
       <div class="photos">
         <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-01.webp" alt="Rider sitting on a railing above a parked Dalat V1" loading="lazy">
         <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-05.webp" alt="Low-angle shot of a Dalat V1 against an ivy-covered wall" loading="lazy">
@@ -296,21 +327,10 @@
         <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-04.webp" alt="Dalat V1 parked on gravel among green shrubs" loading="lazy">
       </div>
 
-      <h3 class="narrow">Short-form: Reels &amp; Stories</h3>
-      <p class="narrow">Fast, music-led edits of 15–30 seconds, built to stop the scroll in the first second.</p>
-      <div class="reels">
-        <video src="../assets/tn-ebike/video/tnebike-reel-cinematic.mp4" poster="../assets/tn-ebike/video/tnebike-reel-cinematic-poster.jpg" controls playsinline preload="none" aria-label="Cinematic Dalat V1 reel"></video>
-        <video src="../assets/tn-ebike/video/tnebike-reel-product.mp4" poster="../assets/tn-ebike/video/tnebike-reel-product-poster.jpg" controls playsinline preload="none" aria-label="Dalat V1 product reel"></video>
-        <video class="feed" src="../assets/tn-ebike/video/tnebike-feed-preview.mp4" poster="../assets/tn-ebike/video/tnebike-feed-preview-poster.jpg" autoplay muted loop playsinline aria-label="Animated preview of the TN Ebike Instagram feed"></video>
-      </div>
-
       <h3 class="narrow">Long-form: YouTube reviews &amp; guides</h3>
       <p class="narrow">For buyers doing research, I produced full review videos and how-to guides for the TN Ebike YouTube channel, from planning and scripting to filming and editing.</p>
       <div class="embed">
         <iframe src="https://www.youtube-nocookie.com/embed/yi_z-wFsBpQ" title="Electric Bike Review – Dalat V1 Dual Battery Beast Edition 2025" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <div class="embed">
-        <iframe src="https://player.vimeo.com/video/1076514478?h=c8de97657f" title="TN Ebike Dalat V1 Vintage Edition" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <div class="more">
         <a href="https://www.youtube.com/watch?v=2_ORuuCatIM" target="_blank" rel="noopener">Fat tire vs small tire: winter test ↗</a>
@@ -371,6 +391,9 @@
   });
   lb.addEventListener('click',()=>lb.classList.remove('open'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!reduce){v.play().catch(()=>{})}else if(v.muted){v.pause()}}),{threshold:.4});
+  document.querySelectorAll('video[data-auto]').forEach(v=>io.observe(v));
 </script>
 </body>
 </html>
