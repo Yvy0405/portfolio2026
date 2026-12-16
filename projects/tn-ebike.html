@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TN Ebike Case Study — Hoang Y Vy Nguyen</title>
+  <meta name="description" content="How I built TN Ebike's brand, content and online store from zero, and grew its Instagram to 11K+ followers in one year.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#0f172a; --body:#475569; --muted:#94a3b8; --line:#e2e8f0;
+      --soft:#f8fafc; --blue:#2563eb; --radius:14px; --max:1120px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+    img,video{display:block;max-width:100%}
+    a{color:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .narrow{max-width:760px}
+    .wrap.narrow{max-width:var(--max)}
+    .wrap.narrow > *{max-width:760px}
+    .wrap.narrow > .stats{max-width:none}
+
+    /* Top bar */
+    .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:15px}
+    .logo span.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;font-size:12px;font-weight:800}
+    .back{font-size:15px;text-decoration:none;color:var(--body)}
+    .back:hover{color:var(--ink)}
+
+    /* Hero */
+    .hero{padding-top:72px;padding-bottom:40px}
+    .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+    h1{font-size:clamp(34px,5vw,56px);line-height:1.1;font-weight:800;letter-spacing:-.02em;max-width:860px}
+    .lede{font-size:19px;color:var(--body);max-width:720px;margin-top:20px}
+    .cover{margin-top:40px;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;background:#111}
+    .cover img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+
+    /* Meta */
+    .meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding:32px 0;border-bottom:1px solid var(--line)}
+    .meta dt{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .meta dd{font-size:15px;font-weight:500}
+
+    /* Sections */
+    section{padding:72px 0}
+    section + section{border-top:1px solid var(--line)}
+    .num{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.06em;margin-bottom:10px}
+    h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;font-weight:700;letter-spacing:-.01em;margin-bottom:18px}
+    h3{font-size:19px;font-weight:700;margin:40px 0 12px}
+    p{color:var(--body);font-size:17px}
+    p + p{margin-top:16px}
+    strong{color:var(--ink)}
+
+    /* Stats */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+    .stat{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+    .stat b{display:block;font-size:26px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+    .stat span{display:block;font-size:14px;color:var(--body);margin-top:8px}
+
+    /* Brand cards */
+    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+    .pillar{border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+    .pillar h4{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .pillar p{font-size:15px}
+    .pillar ul{list-style:none;font-size:15px;color:var(--body)}
+    .pillar li + li{margin-top:4px}
+    .quote{font-size:20px;font-weight:700;color:var(--ink)!important;margin-bottom:6px}
+
+    /* Media */
+    figure{margin-top:32px}
+    figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+    .frame{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+    .frame.dark{background:#111;border-color:#111}
+    .zoom{cursor:zoom-in}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+    .grid2 figure{margin-top:0}
+    .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+    .posts img{border-radius:10px;aspect-ratio:4/5;object-fit:cover;width:100%}
+    .tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);margin-top:32px}
+    .tag.red{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+    .carousel img{width:100%;border-radius:10px}
+    .carousel figure{margin-top:20px}
+    .photos{columns:3;column-gap:12px;margin-top:32px}
+    .photos img{width:100%;border-radius:10px;margin-bottom:12px;break-inside:avoid}
+    .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+    .reels video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#111}
+    .reels video.feed{object-fit:contain;background:#fff;border:1px solid var(--line)}
+    .embed{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#111;margin-top:32px}
+    .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .more{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+    .more a{font-size:15px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--ink)}
+    .more a:hover{border-color:var(--ink)}
+
+    /* Results */
+    .results{list-style:none;margin-top:24px;display:grid;gap:12px}
+    .results li{display:flex;gap:14px;align-items:flex-start;font-size:17px;color:var(--body)}
+    .results li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--blue);margin-top:10px}
+
+    /* CTA */
+    .cta{background:var(--ink);color:#fff;border-radius:20px;padding:56px 40px;text-align:center;margin:24px 0 72px}
+    .cta h2{color:#fff;margin-bottom:10px}
+    .cta p{color:#cbd5e1}
+    .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
+    .btn.primary{background:var(--blue);color:#fff}
+    .btn.ghost{border:1px solid #334155;color:#fff}
+    footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+
+    /* Lightbox */
+    .lb{position:fixed;inset:0;background:rgba(2,6,23,.92);display:none;align-items:center;justify-content:center;padding:24px;z-index:50;cursor:zoom-out}
+    .lb.open{display:flex}
+    .lb img{max-height:92vh;max-width:96vw;border-radius:8px}
+
+    @media (max-width:860px){
+      .meta,.stats{grid-template-columns:1fr 1fr}
+      .meta .tools{grid-column:1/-1}
+      .pillars{grid-template-columns:1fr}
+      .photos{columns:2}
+      .reels{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:540px){
+      .grid2{grid-template-columns:1fr}
+      .posts{grid-template-columns:1fr 1fr}
+      .reels{grid-template-columns:1fr}
+      .hero{padding-top:48px}
+      section{padding:56px 0}
+      .cta{padding:40px 24px}
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><span class="mark">YV</span>Hoang Y Vy Nguyen</a>
+    <a class="back" href="../index.html#work">← All work</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="wrap hero">
+    <span class="eyebrow">Case study · Branding, Content &amp; E-commerce</span>
+    <h1>TN Ebike: building an e-bike brand from zero</h1>
+    <p class="lede">TN Ebike had just launched its Dalat V1 e-bikes, but it had no brand identity, no audience and no online store. As the company's only designer, I built all three, and grew its Instagram from 0 to 11K+ followers in one year.</p>
+    <div class="cover"><img src="../assets/tn-ebike/tnebike-cover.webp" alt="Rider on a black Dalat V1 e-bike under a concrete bridge, shot from a low angle"></div>
+
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Brand &amp; Multimedia Designer</dd></div>
+      <div><dt>Timeline</dt><dd>Jan 2024 – May 2025</dd></div>
+      <div><dt>Team</dt><dd>Solo designer, reporting to the co-founder</dd></div>
+      <div><dt>Scope</dt><dd>Brand identity, social, ads, photo &amp; video, Shopify</dd></div>
+      <div class="tools"><dt>Tools</dt><dd>Illustrator, Photoshop, Premiere Pro, After Effects, CapCut, Canva, Shopify</dd></div>
+    </dl>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section>
+    <div class="wrap narrow">
+      <div class="num">OVERVIEW</div>
+      <h2>A good product with nothing around it</h2>
+      <p>TN Ebike is a Toronto company selling its own branded e-bike, the <strong>Dalat V1</strong>, in two versions: a retro <strong>Vintage Edition</strong> and a sportier <strong>Sport Edition</strong>. When I joined in January 2024, the bikes were ready to sell, but there was no consistent look, no social following and no store where people could buy online.</p>
+      <p>New e-bike brands face a trust problem. Customers are spending close to $1,800 on a name they've never heard of. TN Ebike needed to look credible from day one, find out who its customers really were and turn attention into sales, with a team of one designer.</p>
+
+      <div class="stats">
+        <div class="stat"><b>0 → 11K+</b><span>Instagram followers in one year</span></div>
+        <div class="stat"><b>1,000+</b><span>design assets created</span></div>
+        <div class="stat"><b>Daily</b><span>posting across Reels, ads and campaigns</span></div>
+        <div class="stat"><b>1</b><span>Shopify storefront, designed and built</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 BRAND -->
+  <section>
+    <div class="wrap">
+      <div class="narrow">
+        <div class="num">01 · BRAND IDENTITY</div>
+        <h2>Building the brand from scratch</h2>
+        <p>I started by defining who TN Ebike was for and how it should feel. The bikes are bold, black and built for the city, so the brand needed to match: modern, energetic and easy to trust.</p>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <h4>Concept</h4>
+          <p class="quote">"Power Your Ride. Own the City."</p>
+          <p>Stylish, high-performance e-bikes for urban riders who want freedom and fun. More than transport, it's a lifestyle.</p>
+        </div>
+        <div class="pillar">
+          <h4>Audience</h4>
+          <ul>
+            <li>Urban commuters, 18–45</li>
+            <li>Students and young professionals</li>
+            <li>Eco-conscious riders</li>
+            <li>People looking for a stylish alternative to transit or a car</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <h4>Mood &amp; Tone</h4>
+          <ul>
+            <li>Modern &amp; energetic</li>
+            <li>Youthful</li>
+            <li>Approachable</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure>
+        <div class="frame"><img class="zoom" src="../assets/tn-ebike/brand/tnebike-brand-system.webp" alt="TN Ebike brand system: black and white logo versions, Poppins Bold and Medium typography, and a black and white colour palette" loading="lazy"></div>
+        <figcaption>A strict black-and-white palette and Poppins typography. Red appears only to mark the Sport Edition.</figcaption>
+      </figure>
+
+      <h3 class="narrow">Bringing the brand into the real world</h3>
+      <p class="narrow">A brand has to work beyond a screen, so I designed business cards, stationery, packaging and staff uniforms. That way, a customer gets the same experience whether they meet TN Ebike on Instagram, in the store or at a pop-up event.</p>
+
+      <div class="grid2">
+        <figure><div class="frame"><img class="zoom" src="../assets/tn-ebike/brand/tnebike-business-card.webp" alt="TN Ebike black and white business cards" loading="lazy"></div><figcaption>Business cards</figcaption></figure>
+        <figure><div class="frame"><img class="zoom" src="../assets/tn-ebike/brand/tnebike-stationery.webp" alt="TN Ebike stationery and packaging set including letterhead, envelopes, staff pass, shopping bag and box" loading="lazy"></div><figcaption>Stationery &amp; packaging</figcaption></figure>
+      </div>
+      <figure>
+        <div class="frame"><img class="zoom" src="../assets/tn-ebike/brand/tnebike-staff-polo.webp" alt="Black TN Ebike staff polo shirt, front and back, with photos of the team wearing it" loading="lazy"></div>
+        <figcaption>Staff polo, worn by the team in store and at events</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 TESTING -->
+  <section>
+    <div class="wrap narrow">
+      <div class="num">02 · THE HARDEST PART</div>
+      <h2>Testing what actually works</h2>
+      <p>Because the brand was brand new, there was no data to start from. We didn't know who would buy, what would stop them scrolling or what message would convince them. Every early decision was really a guess.</p>
+      <p>So I treated the first months as an experiment. I tried different visual styles and different ways of selling the bike: leading with <strong>price and specs</strong>, with <strong>lifestyle photography</strong> of real riders around Toronto, and with <strong>short cinematic video</strong>. Then I watched what people saved, shared and asked about.</p>
+      <p>Some directions didn't land, and we dropped them quickly. The ones that worked became the rules of the brand. The hardest part wasn't designing; it was letting go of ideas I liked and committing to what our audience actually responded to.</p>
+    </div>
+  </section>
+
+  <!-- 03 SOCIAL -->
+  <section>
+    <div class="wrap">
+      <div class="narrow">
+        <div class="num">03 · SOCIAL MEDIA</div>
+        <h2>A content system for two product lines</h2>
+        <p>To post every day without the feed turning messy, I built a simple system. Each edition got its own visual cue and a regular rhythm of <strong>three posts per week</strong>, all in Instagram's 4:5 format. The Vintage Edition uses the brown leather seat and clean black-and-white layouts; the Sport Edition adds a hit of red.</p>
+      </div>
+
+      <span class="tag">Vintage Edition</span>
+      <div class="posts">
+        <img class="zoom" src="../assets/tn-ebike/social/tnebike-post-vintage-01.webp" alt="Dalat V1 Vintage Edition post with price $1,799.99 CAD" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/social/tnebike-post-vintage-02.webp" alt="Dalat V1 Vintage Edition on black background" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/social/tnebike-post-vintage-03.webp" alt="Dalat V1 bold headline post, Vintage Edition" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/social/tnebike-post-vintage-04.webp" alt="Vintage Edition detail collage post" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/social/tnebike-post-vintage-05.webp" alt="Dalat V1 Vintage post with bike inside TN letters" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/social/tnebike-post-vintage-06.webp" alt="Dalat V1 Vintage Edition 2025 post" loading="lazy">
+      </div>
+
+      <span class="tag red">Sport Edition</span>
+      <div class="posts">
+        <img class="zoom" src="../assets/tn-ebike/social/tnebike-post-sport-01.webp" alt="Sport Edition close-up of the fat tire" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/social/tnebike-post-sport-02.webp" alt="Dalat V1 Sport Edition with red label" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/social/tnebike-post-sport-03.webp" alt="Dalat V1 Sport Edition with large headline" loading="lazy">
+      </div>
+
+      <h3 class="narrow">Carousels that connect</h3>
+      <p class="narrow">I designed each carousel as one long image split into four slides, so the layout carries across as people swipe. This encourages people to swipe to the end, and a full swipe-through tells Instagram the post is worth showing to more people.</p>
+      <div class="carousel">
+        <figure><img class="zoom" src="../assets/tn-ebike/carousel/tnebike-carousel-01.webp" alt="Four-slide seamless Instagram carousel featuring Sport and Vintage editions" loading="lazy"></figure>
+        <figure><img class="zoom" src="../assets/tn-ebike/carousel/tnebike-carousel-02.webp" alt="Four-slide seamless carousel with large Dalat V1 typography" loading="lazy"></figure>
+        <figure><img class="zoom" src="../assets/tn-ebike/carousel/tnebike-carousel-03.webp" alt="Four-slide seamless carousel ending with TN Ebike logo and detail shots" loading="lazy"><figcaption>Each strip is one carousel: four 1080 × 1350 slides designed as a single piece.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PHOTO + VIDEO -->
+  <section>
+    <div class="wrap">
+      <div class="narrow">
+        <div class="num">04 · PHOTO &amp; VIDEO</div>
+        <h2>Showing the bike in the city it was made for</h2>
+        <p>Studio product shots explain the bike, but they don't sell the lifestyle. I planned, scripted, shot and edited all of TN Ebike's photo and video content myself, placing the bikes on real Toronto streets, staircases and bridges so riders could picture themselves on one.</p>
+      </div>
+
+      <div class="photos">
+        <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-01.webp" alt="Rider sitting on a railing above a parked Dalat V1" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-05.webp" alt="Low-angle shot of a Dalat V1 against an ivy-covered wall" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-11.webp" alt="Rider on Dalat V1 framed by a steel bridge, city skyline behind" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-02.webp" alt="Dalat V1 parked at the bottom of concrete stairs" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-09.webp" alt="Black and white detail shot of the Dalat V1 battery and headlight" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-06.webp" alt="Rider sitting beside a Dalat V1 with a white helmet" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-08.webp" alt="Rider standing with a Dalat V1 in a wooden doorway" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-10.webp" alt="Rider on a Dalat V1 under a large concrete structure" loading="lazy">
+        <img class="zoom" src="../assets/tn-ebike/photo/tnebike-photo-04.webp" alt="Dalat V1 parked on gravel among green shrubs" loading="lazy">
+      </div>
+
+      <h3 class="narrow">Short-form: Reels &amp; Stories</h3>
+      <p class="narrow">Fast, music-led edits of 15–30 seconds, built to stop the scroll in the first second.</p>
+      <div class="reels">
+        <video src="../assets/tn-ebike/video/tnebike-reel-cinematic.mp4" poster="../assets/tn-ebike/video/tnebike-reel-cinematic-poster.jpg" controls playsinline preload="none" aria-label="Cinematic Dalat V1 reel"></video>
+        <video src="../assets/tn-ebike/video/tnebike-reel-product.mp4" poster="../assets/tn-ebike/video/tnebike-reel-product-poster.jpg" controls playsinline preload="none" aria-label="Dalat V1 product reel"></video>
+        <video class="feed" src="../assets/tn-ebike/video/tnebike-feed-preview.mp4" poster="../assets/tn-ebike/video/tnebike-feed-preview-poster.jpg" autoplay muted loop playsinline aria-label="Animated preview of the TN Ebike Instagram feed"></video>
+      </div>
+
+      <h3 class="narrow">Long-form: YouTube reviews &amp; guides</h3>
+      <p class="narrow">For buyers doing research, I produced full review videos and how-to guides for the TN Ebike YouTube channel, from planning and scripting to filming and editing.</p>
+      <div class="embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/yi_z-wFsBpQ" title="Electric Bike Review – Dalat V1 Dual Battery Beast Edition 2025" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="embed">
+        <iframe src="https://player.vimeo.com/video/1076514478?h=c8de97657f" title="TN Ebike Dalat V1 Vintage Edition" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="more">
+        <a href="https://www.youtube.com/watch?v=2_ORuuCatIM" target="_blank" rel="noopener">Fat tire vs small tire: winter test ↗</a>
+        <a href="https://www.youtube.com/watch?v=k5reFXxkMRY" target="_blank" rel="noopener">How to adjust rear suspension ↗</a>
+        <a href="https://www.youtube.com/watch?v=TNmIgwqU4eA" target="_blank" rel="noopener">Vintage vs Beast Edition ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 SHOPIFY -->
+  <section>
+    <div class="wrap narrow">
+      <div class="num">05 · E-COMMERCE</div>
+      <h2>A storefront that matches the feed</h2>
+      <p>All of that content needed somewhere to send people. I designed and built TN Ebike's Shopify storefront in the same black-and-white system, so moving from an Instagram post to the product page feels like one continuous experience.</p>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section>
+    <div class="wrap narrow">
+      <div class="num">RESULTS</div>
+      <h2>What came out of it</h2>
+      <ul class="results">
+        <li><span>Grew Instagram from <strong>0 to 11K+ followers in one year</strong></span></li>
+        <li><span>Created a <strong>complete brand identity</strong>, from logo to staff uniforms</span></li>
+        <li><span>Produced <strong>1,000+ assets</strong> across social posts, ads, campaigns, photo and video</span></li>
+        <li><span>Designed and launched the company's <strong>Shopify storefront</strong></span></li>
+        <li><span>Planned, shot and edited TN Ebike's <strong>YouTube reviews and guides</strong></span></li>
+      </ul>
+
+      <h3>What I learned</h3>
+      <p>Working at a startup taught me that a brand isn't finished when the logo is done. It's shaped by what real customers respond to. I learned to design fast, measure honestly and keep a system strong enough that daily content still looks like one brand.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cta">
+      <h2>Like what you see?</h2>
+      <p>I'm open to design roles in branding, content and digital marketing.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:maryvy128@gmail.com">Get in touch</a>
+        <a class="btn ghost" href="../index.html#work">See more work</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© Hoang Y Vy Nguyen. All rights reserved.</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+<script>
+  const lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
+  document.querySelectorAll('img.zoom').forEach(img=>{
+    img.addEventListener('click',()=>{lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('open')});
+  });
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
+</html>
